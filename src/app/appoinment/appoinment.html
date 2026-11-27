@@ -1,0 +1,205 @@
+
+<div class="booking-page">
+
+  <div class="booking-header">
+    <span>AADHIKESAV CANCER CENTRE</span>
+    <h1>Book an Appointment</h1>
+    <p>Choose your preferred consultation date and time.</p>
+  </div>
+
+  <div class="booking-container">
+
+    <!-- DATE AND TIME -->
+    <section class="date-section">
+
+      <h2>1 · Choose a date & time / தேதி & நேரம்</h2>
+      <p class="working-hours">Thu – Sun · 9 AM – 2 PM</p>
+
+      <div class="date-grid">
+
+        @for (date of dates; track date.value) {
+          <button
+            type="button"
+            class="date-card"
+            [class.selected]="selectedDate === date.value"
+            (click)="selectDate(date.value)">
+
+            <span>{{ date.tamilDay }}</span>
+            <strong>{{ date.day }}</strong>
+            <small>{{ date.month }}</small>
+
+          </button>
+        }
+
+      </div>
+
+      <h3>Select a time</h3>
+
+      <div class="time-grid">
+
+        @for (time of timeSlots; track time) {
+          <button
+            type="button"
+            [disabled]="!selectedDate"
+            [class.selected]="selectedTime === time"
+            (click)="selectTime(time)">
+
+            {{ time }}
+
+          </button>
+        }
+
+      </div>
+
+      <div class="legend">
+        <span><i class="available"></i> Available</span>
+        <span><i class="selected"></i> Selected</span>
+      </div>
+
+    </section>
+
+    <!-- PATIENT DETAILS -->
+    <section class="patient-section">
+
+      <h2>2 · Patient details / நோயாளி விவரம்</h2>
+
+      @if (selectedDate && selectedTime) {
+        <p class="selection-message">
+          Selected: {{ selectedDate }} · {{ selectedTime }}
+        </p>
+      } @else {
+        <p class="selection-message">
+          Select a date and time to continue.
+        </p>
+      }
+
+      <form
+        #appointmentForm="ngForm"
+        class="patient-form"
+        (ngSubmit)="submitAppointment(appointmentForm)">
+
+        <div class="form-group">
+          <label>Patient name / பெயர் *</label>
+
+          <input
+            type="text"
+            name="patientName"
+            [(ngModel)]="booking.patientName"
+            placeholder="Enter patient name"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Mobile number / மொபைல் எண் *</label>
+
+          <div class="mobile-input">
+            <span>🇮🇳 +91</span>
+
+            <input
+              type="tel"
+              name="mobileNumber"
+              [(ngModel)]="booking.mobileNumber"
+              placeholder="10-digit mobile number"
+              pattern="[6-9][0-9]{9}"
+              maxlength="10"
+              minlength="10"
+              required>
+          </div>
+
+          <small>WhatsApp preferred</small>
+        </div>
+
+        <div class="form-group">
+          <label>Age / வயது *</label>
+
+          <input
+            type="number"
+            name="age"
+            [(ngModel)]="booking.age"
+            placeholder="Enter age"
+            min="1"
+            max="120"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Gender / பாலினம்</label>
+
+          <select
+            name="gender"
+            [(ngModel)]="booking.gender">
+
+            <option value="">Select</option>
+            <option value="Female">Female / பெண்</option>
+            <option value="Male">Male / ஆண்</option>
+            <option value="Other">Other / மற்றவை</option>
+
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Town / ஊர்</label>
+
+          <input
+            type="text"
+            name="town"
+            [(ngModel)]="booking.town"
+            placeholder="Enter your town">
+        </div>
+
+        <div class="form-group">
+          <label>Reason for visit (optional)</label>
+
+          <textarea
+            name="reason"
+            [(ngModel)]="booking.reason"
+            rows="3"
+            placeholder="Enter a short reason for your visit">
+          </textarea>
+        </div>
+
+        <div class="consent">
+
+          <input
+            type="checkbox"
+            id="consent"
+            name="consentToContact"
+            [(ngModel)]="booking.consentToContact"
+            required>
+
+          <label for="consent">
+            I agree that the clinic may contact me on this number
+            (call / WhatsApp) about this appointment.
+          </label>
+
+        </div>
+
+        <button
+          type="submit"
+          class="confirm-btn"
+          [disabled]="isSubmitting || appointmentForm.invalid || !selectedDate || !selectedTime">
+
+          {{ isSubmitting
+              ? 'Submitting...'
+              : 'Confirm appointment / உறுதி செய்' }}
+
+        </button>
+
+        @if (successMessage) {
+          <p class="success-message">
+            {{ successMessage }}
+          </p>
+        }
+
+        @if (errorMessage) {
+          <p class="error-message">
+            {{ errorMessage }}
+          </p>
+        }
+
+      </form>
+
+    </section>
+
+  </div>
+</div>

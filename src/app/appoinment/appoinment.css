@@ -1,0 +1,470 @@
+
+/* ================================
+   BOOKING PAGE
+================================ */
+
+.booking-page {
+  min-height: 100vh;
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #f0f9f6, #eaf4f8);
+  font-family: Arial, Helvetica, sans-serif;
+  color: #263b3b;
+}
+
+/* ================================
+   HEADER
+================================ */
+
+.booking-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.booking-header span {
+  display: inline-block;
+  color: #0b806c;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.booking-header h1 {
+  font-size: 36px;
+  color: #164e45;
+  margin: 10px 0;
+  font-weight: 700;
+}
+
+.booking-header p {
+  color: #6b7c7c;
+  font-size: 16px;
+}
+
+/* ================================
+   MAIN CONTAINER
+================================ */
+
+.booking-container {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+/* ================================
+   SECTIONS
+================================ */
+
+.date-section,
+.patient-section {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(30, 80, 70, 0.08);
+  border: 1px solid #e5eeee;
+}
+
+.date-section h2,
+.patient-section h2 {
+  color: #16574c;
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+/* ================================
+   WORKING HOURS
+================================ */
+
+.working-hours {
+  display: inline-block;
+  background: #e6f5ef;
+  color: #087963;
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+/* ================================
+   DATE GRID
+================================ */
+
+.date-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.date-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 10px;
+  background: #f8fbfb;
+  border: 1px solid #dce8e6;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  color: #526767;
+}
+
+.date-card span {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.date-card strong {
+  font-size: 26px;
+  color: #164e45;
+}
+
+.date-card small {
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.date-card:hover {
+  border-color: #0c8872;
+  background: #eaf8f3;
+  transform: translateY(-3px);
+}
+
+.date-card.selected {
+  background: #087963;
+  color: white;
+  border-color: #087963;
+  box-shadow: 0 5px 15px rgba(8, 121, 99, 0.2);
+}
+
+.date-card.selected strong,
+.date-card.selected small,
+.date-card.selected span {
+  color: white;
+}
+
+/* ================================
+   TIME SLOTS
+================================ */
+
+.date-section h3 {
+  font-size: 17px;
+  color: #164e45;
+  margin-bottom: 15px;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.time-grid button {
+  padding: 12px 10px;
+  border-radius: 10px;
+  border: 1px solid #dce8e6;
+  background: #f8fbfb;
+  color: #476363;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.time-grid button:hover:not(:disabled) {
+  background: #e6f5ef;
+  border-color: #087963;
+  color: #087963;
+}
+
+.time-grid button.selected {
+  background: #087963;
+  border-color: #087963;
+  color: white;
+}
+
+.time-grid button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ================================
+   LEGEND
+================================ */
+
+.legend {
+  display: flex;
+  gap: 25px;
+  margin-top: 25px;
+  font-size: 13px;
+  color: #647676;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend i.available {
+  background: #dce8e6;
+}
+
+.legend i.selected {
+  background: #087963;
+}
+
+/* ================================
+   SELECTION MESSAGE
+================================ */
+
+.selection-message {
+  background: #f0f9f6;
+  border-left: 4px solid #087963;
+  padding: 12px 15px;
+  color: #087963;
+  font-size: 14px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+}
+
+/* ================================
+   PATIENT FORM
+================================ */
+
+.patient-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #385454;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #d7e4e2;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #314747;
+  background: #fbfdfd;
+  outline: none;
+  transition: 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #087963;
+  box-shadow: 0 0 0 3px rgba(8, 121, 99, 0.1);
+  background: #ffffff;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #a0b0b0;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group small {
+  font-size: 12px;
+  color: #829292;
+}
+
+/* ================================
+   MOBILE INPUT
+================================ */
+
+.mobile-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobile-input span {
+  white-space: nowrap;
+  padding: 13px;
+  background: #f0f9f6;
+  border: 1px solid #d7e4e2;
+  border-radius: 10px;
+  color: #087963;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mobile-input input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ================================
+   CONSENT
+================================ */
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #f7fbfa;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #e4eeee;
+}
+
+.consent input {
+  margin-top: 4px;
+  accent-color: #087963;
+  cursor: pointer;
+}
+
+.consent label {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #627575;
+  cursor: pointer;
+}
+
+/* ================================
+   CONFIRM BUTTON
+================================ */
+
+.confirm-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #087963, #13594f);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.confirm-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #065f50, #10483f);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(8, 121, 99, 0.2);
+}
+
+.confirm-btn:disabled {
+  background: #a6c3bb;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ================================
+   SUCCESS / ERROR
+================================ */
+
+.success-message {
+  padding: 14px;
+  background: #e8f7ed;
+  color: #237943;
+  border: 1px solid #c6ebd1;
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.error-message {
+  padding: 14px;
+  background: #fff0f0;
+  color: #c0392b;
+  border: 1px solid #ffd4d4;
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 900px) {
+  .booking-container {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-header h1 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .booking-page {
+    padding: 30px 12px;
+  }
+
+  .booking-header h1 {
+    font-size: 26px;
+  }
+
+  .date-section,
+  .patient-section {
+    padding: 20px;
+  }
+
+  .date-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .date-card {
+    padding: 14px 5px;
+  }
+
+  .date-card strong {
+    font-size: 22px;
+  }
+
+  .date-card span,
+  .date-card small {
+    font-size: 11px;
+  }
+
+  .time-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mobile-input {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mobile-input span {
+    width: fit-content;
+  }
+
+  .legend {
+    flex-wrap: wrap;
+  }
+}

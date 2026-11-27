@@ -1,0 +1,86 @@
+
+<!-- CONTACT PAGE -->
+<section class="contact-section">
+
+  <!-- SECTION 1: HEADING -->
+  <div class="contact-heading">
+    <span>CONTACT US</span>
+    <h1>Visit Our Cancer Centre</h1>
+    <p>
+      We are here to help you. Contact us or visit our centre
+      for expert cancer care and consultation.
+    </p>
+  </div>
+
+  <!-- SECTION 2: CONTACT DETAILS -->
+  <div class="contact-container">
+
+    <!-- CONSULTING HOURS -->
+    <div class="contact-card hours-card">
+
+      <div class="card-icon">🕘</div>
+
+      <h2>Consulting Hours</h2>
+      <h3>Dr. Manikandan</h3>
+
+      <table>
+        @for (item of consultingHours; track item.day) {
+          <tr>
+            <td>{{ item.day }}</td>
+            <td [class.unavailable]="!item.available">
+              {{ item.time }}
+            </td>
+          </tr>
+        }
+      </table>
+
+      <p class="note">
+        Please contact us before visiting.
+      </p>
+
+    </div>
+
+    <!-- LOCATION DETAILS -->
+    <div class="contact-card location-card">
+
+      <div class="card-icon">📍</div>
+
+      <h2>Our Location</h2>
+      <h3>Aadhikesav Cancer Centre</h3>
+
+      <div class="address">
+        <p>175A/16, Railway Road,</p>
+        <p>Near Royal Hypermarket,</p>
+        <p>Opp. Tenkasi New Bus Stand,</p>
+        <p>Tenkasi, Tamil Nadu, India.</p>
+      </div>
+
+      <div class="phone">
+        <span>📞</span>
+        <a [href]="phoneNumber">+91 73588 71700</a>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="contact-buttons">
+
+        <a [href]="whatsappLink"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="whatsapp-btn">
+          WhatsApp Us
+        </a>
+
+        <a [href]="mapLink"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="direction-btn">
+          Get Directions
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

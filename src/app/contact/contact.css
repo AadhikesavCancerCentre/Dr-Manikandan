@@ -1,0 +1,237 @@
+
+/* MAIN CONTACT SECTION */
+
+.contact-section {
+  padding: 65px 8%;
+  background: #f4f8f9;
+  font-family: Arial, sans-serif;
+  min-height: 75vh;
+  box-sizing: border-box;
+}
+
+/* HEADING SECTION */
+
+.contact-heading {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 45px;
+}
+
+.contact-heading span {
+  color: #009688;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.contact-heading h1 {
+  color: #123c4a;
+  font-size: 36px;
+  font-weight: 700;
+  margin: 15px 0;
+}
+
+.contact-heading p {
+  color: #647477;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* CARDS CONTAINER */
+
+.contact-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  max-width: 1100px;
+  margin: auto;
+  align-items: stretch;
+}
+
+/* CONTACT CARDS */
+
+.contact-card {
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+  border-top: 4px solid #009688;
+  box-sizing: border-box;
+  transition: 0.3s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+}
+
+/* ICON */
+
+.card-icon {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+/* CARD HEADINGS */
+
+.contact-card h2 {
+  color: #087e78;
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.contact-card h3 {
+  color: #123c4a;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+/* CONSULTING TABLE */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td {
+  padding: 13px 5px;
+  border-bottom: 1px solid #e9eeee;
+  color: #46575b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+td:last-child {
+  text-align: right;
+  font-weight: 600;
+  color: #008577;
+  white-space: nowrap;
+}
+
+td.unavailable {
+  color: #d9534f;
+}
+
+.note {
+  color: #7b888a;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+/* ADDRESS */
+
+.address {
+  margin-bottom: 25px;
+}
+
+.address p {
+  color: #526467;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* PHONE */
+
+.phone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.phone a {
+  color: #087e78;
+  text-decoration: none;
+}
+
+/* BUTTONS */
+
+.contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.contact-buttons a {
+  flex: 1;
+  min-width: 130px;
+  text-align: center;
+  text-decoration: none;
+  padding: 14px 12px;
+  border-radius: 6px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
+
+.whatsapp-btn {
+  background: #25d366;
+}
+
+.direction-btn {
+  background: #087e78;
+}
+
+.contact-buttons a:hover {
+  opacity: 0.9;
+  transform: translateY(-3px);
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 900px) {
+  .contact-container {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .contact-section {
+    padding: 45px 5%;
+  }
+
+  .contact-heading h1 {
+    font-size: 28px;
+  }
+
+  .contact-heading p {
+    font-size: 14px;
+  }
+
+  .contact-card {
+    padding: 23px 18px;
+  }
+
+  .contact-card h2 {
+    font-size: 21px;
+  }
+
+  td {
+    font-size: 12px;
+    padding: 12px 3px;
+  }
+
+  .contact-buttons {
+    flex-direction: column;
+  }
+
+  .contact-buttons a {
+    width: 100%;
+  }
+
+  .address p {
+    font-size: 14px;
+  }
+}
+
+
